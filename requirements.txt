@@ -1,0 +1,2 @@
+-r cityevents_backend/requirements.txt
+-r cityevents_flet/requirements.txt

@@ -1,0 +1,27 @@
+[
+  {
+    "id": 1,
+    "name": "Кафе",
+    "icon": "local_cafe"
+  },
+  {
+    "id": 2,
+    "name": "Кино",
+    "icon": "movie"
+  },
+  {
+    "id": 3,
+    "name": "Спорт",
+    "icon": "sports"
+  },
+  {
+    "id": 4,
+    "name": "Выставки",
+    "icon": "palette"
+  },
+  {
+    "id": 5,
+    "name": "Концерты",
+    "icon": "music_note"
+  }
+]
