@@ -6,6 +6,10 @@
 
 ## Запуск в Windows
 
+Скачайте `CityEvents-Windows-x64.exe` из [GitHub Releases](https://github.com/Goilder/CityEvents/releases/latest) и откройте файл. Готовая сборка содержит Python, Flet, локальный API, каталог и фотографии. Для запуска достаточно самого файла.
+
+## Запуск из исходников
+
 В PowerShell из папки проекта выполните:
 
 ```powershell
@@ -26,6 +30,17 @@ python -m venv .venv
 - [Документация API и примеры curl](cityevents_backend/README.md)
 - [Отдельный запуск Flet и проверка состояний](cityevents_flet/README.md)
 - [Источники и лицензии фотографий](PHOTO_CREDITS.md)
+
+## Сборка EXE
+
+Создайте окружение `.venv` с Python 3.11+ x64 на Windows и выполните из корня проекта
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-build.txt
+powershell -NoProfile -ExecutionPolicy Bypass -File .\build-windows.ps1
+```
+
+Файл сборки появится в `dist/CityEvents-Windows-x64.exe`.
 
 ## Проверки
 

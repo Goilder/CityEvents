@@ -1,6 +1,7 @@
 """Start the loopback API and open CityEvents in a native desktop window."""
 
 import socket
+import sys
 from threading import Thread
 from time import monotonic, sleep
 
@@ -24,7 +25,13 @@ def main() -> None:
                 "Если API уже запущен, откройте клиент командой "
                 "python -m cityevents_flet.main."
             ) from error
-        server = uvicorn.Server(uvicorn.Config(app, host=HOST, port=PORT))
+        # A windowed Windows executable has no console streams for Uvicorn.
+        logging_options = {"log_config": None, "access_log": False}
+        if sys.stdout is not None and sys.stderr is not None:
+            logging_options = {}
+        server = uvicorn.Server(
+            uvicorn.Config(app, host=HOST, port=PORT, **logging_options)
+        )
         worker = Thread(target=server.run, kwargs={"sockets": [listener]}, daemon=True)
         worker.start()
         try:
