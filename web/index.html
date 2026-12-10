@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Демонстрационная афиша CityEvents. Найдите выставку, концерт, кино или место для встречи.">
+  <title>Афиша — CityEvents</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="frame bar-content">
+      <a class="brand" href="#" id="home-link" aria-label="CityEvents — афиша">
+        <span class="compass" aria-hidden="true"><span></span></span>
+        <span>City<em>Events</em></span>
+      </a>
+      <nav class="navigation" aria-label="Разделы CityEvents">
+        <button class="nav-button filter-toggle" type="button" id="filter-toggle" aria-controls="filters" aria-expanded="false">Фильтры</button>
+        <button class="nav-button saved-toggle" type="button" id="saved-toggle" aria-label="Показать избранное" aria-pressed="false">
+          <span class="heart" aria-hidden="true">♡</span><span class="saved-label">Избранное</span><span class="nav-count" id="saved-count" hidden></span>
+        </button>
+        <button class="nav-button theme-toggle" type="button" id="theme-toggle" aria-label="Включить тёмную тему">☾</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="frame">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="headline">
+        <h1 id="page-title">Афиша</h1>
+        <div class="context"><span class="context-city" id="context-city">Москва</span><span class="context-count" id="context-count" aria-live="polite">Загрузка…</span></div>
+      </div>
+      <div class="category-bar" id="categories" aria-label="Категории"></div>
+    </section>
+
+    <div class="layout">
+      <button class="drawer-scrim" id="drawer-scrim" type="button" aria-label="Закрыть фильтры" hidden></button>
+      <aside class="filters" id="filters" aria-labelledby="filters-title">
+        <div class="filters-heading">
+          <h2 id="filters-title">Фильтры</h2>
+          <button type="button" class="text-button" id="reset-filters">Сбросить</button>
+          <button type="button" class="close-button close-filters" id="close-filters" aria-label="Закрыть фильтры">×</button>
+        </div>
+        <form id="filter-form" class="fields">
+          <label>Поиск
+            <input id="query" name="query" type="search" placeholder="Название или адрес" autocomplete="off">
+          </label>
+          <label>Город
+            <select id="city" name="city"><option value="1">Москва</option></select>
+          </label>
+          <label>Бюджет на человека
+            <input id="budget" name="budget" type="range" min="0" max="5000" step="50" value="5000">
+            <span class="range-info"><span>0 ₽</span><output id="budget-value" for="budget">до 5 000 ₽</output></span>
+          </label>
+          <label>Сортировка
+            <select id="sort" name="sort">
+              <option value="rating">По рейтингу</option>
+              <option value="date">По дате</option>
+              <option value="price">Сначала дешевле</option>
+            </select>
+          </label>
+        </form>
+        <button type="button" class="primary-button show-results" id="show-results">Показать события</button>
+      </aside>
+      <section id="catalog" class="catalog" aria-label="Каталог событий" aria-busy="true">
+        <div class="skeleton"></div><div class="skeleton"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="frame footer">
+    <span>CityEvents · Демо-афиша</span>
+    <nav aria-label="Информация о проекте">
+      <a href="https://github.com/Goilder/CityEvents">Исходный код</a>
+      <a href="https://github.com/Goilder/CityEvents/blob/main/PHOTO_CREDITS.md">Фотографии и лицензии</a>
+    </nav>
+  </footer>
+
+  <dialog id="details" class="sheet" aria-labelledby="event-title">
+    <div class="sheet-layout">
+      <header class="sheet-header">
+        <span>Подробности события</span><span class="handle" aria-hidden="true"></span>
+        <form method="dialog"><button class="close-button" aria-label="Закрыть подробности">×</button></form>
+      </header>
+      <div class="sheet-content" id="sheet-content"></div>
+      <footer class="sheet-footer">
+        <span id="sheet-price"></span><button type="button" class="primary-button booking-button" id="demo-book">Демо-бронирование</button>
+      </footer>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

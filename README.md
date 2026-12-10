@@ -37,3 +37,17 @@ python -m black --check .
 python -m ruff check .
 python -m isort --check-only .
 ```
+
+## Веб-демо
+
+[Открыть афишу в браузере](https://cityevents-demo-goilder.iliypurtov.chatgpt.site). В демо доступны поиск, фильтры, карточки с отзывами, избранное и демонстрационное бронирование. Брони, избранное и тема сохраняются в текущем браузере.
+
+Для локального запуска веб-версии выполните из корня проекта:
+
+```text
+python -m pip install -r web/requirements.txt
+python web/build.py
+python -m http.server 8080 --bind 127.0.0.1 --directory web/dist
+```
+
+Откройте [127.0.0.1:8080](http://127.0.0.1:8080/). Сборка использует JSON-каталог и фотографии из Python-версии.
