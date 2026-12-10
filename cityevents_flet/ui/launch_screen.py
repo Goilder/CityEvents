@@ -9,8 +9,8 @@ from .brand import NAME, brand_mark
 from .theme import ACCENT, CANVAS, PRIMARY, PRIMARY_SOFT, SURFACE, TEXT
 
 MARK_SIZE = 88
-ZOOM_MS = 535
-DISSOLVE_MS = 195
+ZOOM_MS = 395
+DISSOLVE_MS = 150
 CURVE = ft.AnimationCurve
 
 # These are schematic streets in viewport coordinates, not a geographic map.
@@ -103,8 +103,8 @@ class LaunchScreen:
             offset=ft.Offset(0, -0.22),
             scale=0.86,
             opacity=0,
-            animate_opacity=ft.Animation(240, CURVE.EASE_OUT_CUBIC),
-            animate_scale=ft.Animation(280, CURVE.EASE_OUT_CUBIC),
+            animate_opacity=ft.Animation(180, CURVE.EASE_OUT_CUBIC),
+            animate_scale=ft.Animation(210, CURVE.EASE_OUT_CUBIC),
             animate_offset=ft.Animation(ZOOM_MS, CURVE.EASE_IN_OUT_CUBIC),
         )
         self._wordmark = ft.Container(
@@ -114,8 +114,8 @@ class LaunchScreen:
             alignment=ft.alignment.center,
             opacity=0,
             offset=ft.Offset(0, 0.24),
-            animate_opacity=ft.Animation(235, CURVE.EASE_OUT_CUBIC),
-            animate_offset=ft.Animation(280, CURVE.EASE_OUT_CUBIC),
+            animate_opacity=ft.Animation(165, CURVE.EASE_OUT_CUBIC),
+            animate_offset=ft.Animation(185, CURVE.EASE_OUT_CUBIC),
             content=ft.Text(NAME, size=34, color=TEXT, weight=ft.FontWeight.W_800),
         )
         self._stage = ft.Stack(
@@ -164,13 +164,13 @@ class LaunchScreen:
         self._mark.scale = 1
         self.page.update()
 
-        if await self._interrupted(0.11):
+        if await self._interrupted(0.08):
             return
         self._wordmark.opacity = 1
         self._wordmark.offset = ft.Offset(0, 0)
         self.page.update()
 
-        if await self._interrupted(0.63):
+        if await self._interrupted(0.38):
             return
         self._wordmark.animate_opacity = ft.Animation(115, CURVE.EASE_OUT_CUBIC)
         self._wordmark.opacity = 0
@@ -180,7 +180,7 @@ class LaunchScreen:
         self._set_cover_scale()
         self.page.update()
 
-        if await self._interrupted((ZOOM_MS + 36) / 1000):
+        if await self._interrupted((ZOOM_MS + 24) / 1000):
             return
         catalog.disabled = False
         self.layer.opacity = 0
@@ -192,6 +192,8 @@ class LaunchScreen:
 
     async def _resize_map(self, event: cv.CanvasResizeEvent) -> None:
         if self._dismissed.is_set() or self.layer.opacity == 0:
+            return
+        if (event.width, event.height) == (self._width, self._height):
             return
         self._width, self._height = event.width, event.height
         self._streets.shapes = _street_map(self._width, self._height)

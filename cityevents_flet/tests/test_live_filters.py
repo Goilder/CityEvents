@@ -79,3 +79,31 @@ def test_date_labels_keep_their_prefixes() -> None:
 
     panel.clear()
     assert (start_button.text, end_button.text) == ("С дд.мм.гггг", "По дд.мм.гггг")
+
+
+def test_initial_catalog_load_overlaps_filter_options(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Start the catalog request while the city and category lists are in flight."""
+    monkeypatch.setenv("CITYEVENTS_DATA_DIR", str(tmp_path))
+
+    async def simulate() -> None:
+        catalog_started = asyncio.Event()
+
+        async def get(path: str, **_params):
+            if path == "/events":
+                catalog_started.set()
+                return {"items": [], "total": 0}, False
+            await catalog_started.wait()
+            if path == "/cities":
+                return [{"id": 1, "name": "Москва"}], False
+            return [{"id": 2, "name": "Кино", "icon": "movie"}], False
+
+        page = SimpleNamespace(width=1240, update=lambda: None)
+        home = HomeView(page, SimpleNamespace(get=get))
+        home.build()
+        await asyncio.wait_for(home.search(), timeout=2)
+        assert home.state == "ready" and home.has_options
+        assert home.categories[2]["name"] == "Кино"
+
+    asyncio.run(simulate())

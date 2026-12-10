@@ -256,7 +256,9 @@ async def show_details(
                     0, ft.Text("Карточка из кэша", color=TEXT_MUTED, size=12)
                 )
             body.controls = [
-                picture_cover(event, is_saved(event["id"]), save, compact=compact),
+                picture_cover(
+                    event, is_saved(event["id"]), save, compact=compact, cache_width=960
+                ),
                 ft.Container(
                     padding=14 if compact else 17,
                     content=ft.Column(content, spacing=15),

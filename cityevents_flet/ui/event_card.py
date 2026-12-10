@@ -102,12 +102,13 @@ def favorite_button(saved: bool, on_click: UiAction) -> ft.IconButton:
     )
 
 
-def photo(event: Event) -> ft.Image:
+def photo(event: Event, *, cache_width: int) -> ft.Image:
     """Fit the shared local photo into the cover frame."""
     src = event["image_url"]
     return ft.Image(
         src=src.lstrip("/") if src.startswith("/") else src,
         fit=ft.ImageFit.COVER,
+        cache_width=cache_width,
         gapless_playback=True,
         semantics_label=event.get("photo_caption") or event["title"],
         error_content=ft.Container(bgcolor=INSET),
@@ -115,7 +116,12 @@ def photo(event: Event) -> ft.Image:
 
 
 def picture_cover(
-    event: Event, saved: bool, on_favorite: UiAction, *, compact: bool = False
+    event: Event,
+    saved: bool,
+    on_favorite: UiAction,
+    *,
+    compact: bool = False,
+    cache_width: int = 720,
 ) -> ft.Stack:
     """Fade the photograph into the active card surface beneath the heading."""
     category = event.get("category_name", "Событие")
@@ -123,7 +129,7 @@ def picture_cover(
         height=208 if compact else 226,
         fit=ft.StackFit.EXPAND,
         controls=[
-            photo(event),
+            photo(event, cache_width=cache_width),
             ft.Container(
                 gradient=ft.LinearGradient(
                     begin=ft.alignment.top_center,

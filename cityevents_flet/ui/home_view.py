@@ -584,9 +584,13 @@ class HomeView:
         self._render()
         self.page.update()
         try:
-            if not self.has_options:
-                await self._load_options()
-            payload, offline = await self.api.get("/events", **params)
+            events = self.api.get("/events", **params)
+            if self.has_options:
+                payload, offline = await events
+            else:
+                (payload, offline), _ = await asyncio.gather(
+                    events, self._load_options()
+                )
         except (httpx.HTTPError, ValueError) as error:
             if version == self._request_version:
                 self.state = "error"

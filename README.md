@@ -32,6 +32,7 @@ python -m venv .venv
 Выполните из корня проекта в активированном окружении:
 
 ```text
+python -m pip install -r requirements-dev.txt
 python -m pytest
 python -m black --check .
 python -m ruff check .
